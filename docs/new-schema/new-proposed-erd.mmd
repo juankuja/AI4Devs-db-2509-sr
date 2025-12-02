@@ -1,0 +1,118 @@
+```mermaid
+erDiagram
+    Candidate {
+        INT id PK
+        STRING firstName
+        STRING lastName
+        STRING email UNIQUE
+        STRING phone
+        STRING address
+    }
+    Education {
+        INT id PK
+        INT candidateId FK
+        STRING institution
+        STRING title
+        DATETIME startDate
+        DATETIME endDate
+    }
+    WorkExperience {
+        INT id PK
+        INT candidateId FK
+        STRING company
+        STRING position
+        STRING description
+        DATETIME startDate
+        DATETIME endDate
+    }
+    Resume {
+        INT id PK
+        INT candidateId FK
+        STRING filePath
+        STRING fileType
+        DATETIME uploadDate
+    }
+    Company {
+        INT id PK
+        STRING name
+        TEXT companyDescription
+        STRING contactInfo
+    }
+    Employee {
+        INT id PK
+        INT companyId FK
+        STRING name
+        STRING email UNIQUE
+        STRING role
+        BOOLEAN isActive
+    }
+    InterviewFlow {
+        INT id PK
+        STRING description
+    }
+    InterviewType {
+        INT id PK
+        STRING name
+        TEXT description
+    }
+    InterviewStep {
+        INT id PK
+        INT interviewFlowId FK
+        INT interviewTypeId FK
+        STRING name
+        INT orderIndex
+    }
+    Position {
+        INT id PK
+        INT companyId FK
+        INT interviewFlowId FK
+        STRING title
+        TEXT description
+        STRING status
+        BOOLEAN isVisible
+        STRING location
+        TEXT jobDescription
+        TEXT requirements
+        TEXT responsibilities
+        NUMERIC salaryMin
+        NUMERIC salaryMax
+        STRING employmentType
+        TEXT benefits
+        DATE applicationDeadline
+        STRING contactInfo
+    }
+    Application {
+        INT id PK
+        INT positionId FK
+        INT candidateId FK
+        DATE applicationDate
+        STRING status
+        TEXT notes
+    }
+    Interview {
+        INT id PK
+        INT applicationId FK
+        INT interviewStepId FK
+        INT employeeId FK
+        DATE interviewDate
+        STRING result
+        INT score
+        TEXT notes
+    }
+
+    Candidate ||--o{ Education : has
+    Candidate ||--o{ WorkExperience : has
+    Candidate ||--o{ Resume : uploads
+    Company ||--o{ Employee : employs
+    Company ||--o{ Position : offers
+    InterviewFlow ||--o{ Position : configured_for
+    InterviewFlow ||--o{ InterviewStep : contains
+    InterviewType ||--o{ InterviewStep : typed_by
+    Position ||--o{ Application : receives
+    Candidate ||--o{ Application : submits
+    Application ||--o{ Interview : schedules
+    InterviewStep ||--o{ Interview : instantiates
+    Employee ||--o{ Interview : conducts
+```
+
+
